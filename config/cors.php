@@ -31,8 +31,10 @@ return [
         'https://localhost',
     ],
 
+    
+
     'allowed_origins_patterns' => [
-        '#^https://myecomapp-fe-[a-z0-9-]+\.vercel\.app$#',
+       '#^https://myecomapp-[a-z0-9-]+\.vercel\.app$#',
     ],
 
     'allowed_headers' => ['*'],
