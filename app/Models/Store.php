@@ -41,6 +41,10 @@ final class Store extends Model
         'favicon_url',
     ];
 
+    protected $casts = [
+        'location' => 'array',
+    ];
+
     public function contactInfo()
     {
         return $this->hasOne(StoreContactInfo::class);

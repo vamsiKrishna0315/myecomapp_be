@@ -17,6 +17,9 @@ final class DatabaseSeeder extends Seeder
             UsersSeeder::class,
             SiteDataSeeder::class,
             PaymentMethodSeeder::class,
+            PolicyPagesSeeder::class,
+            CookieConsentSettingSeeder::class,
+            CmsPermissionsSeeder::class,
         ]);
     }
 }

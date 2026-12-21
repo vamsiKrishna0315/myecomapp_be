@@ -27,6 +27,7 @@ it('builds a supabase image url when the supabase provider is active', function 
     Config::set('media.supabase.url', 'https://project.supabase.co');
     Config::set('media.supabase.service_role_key', 'service-role-key');
     Config::set('media.supabase.public_bucket', 'yumeat-assets');
+    Config::set('media.supabase.serve_from_cache', false);
 
     $banner = FlashBanner::factory()->create([
         'image' => 'flash-banners/hero.jpg',

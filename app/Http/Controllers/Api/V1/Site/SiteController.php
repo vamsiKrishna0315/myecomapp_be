@@ -7,15 +7,20 @@ namespace App\Http\Controllers\Api\V1\Site;
 use App\Http\Controllers\Api\V1\ResponseController;
 use App\Models\Category;
 use App\Models\Combo;
+use App\Models\CookieConsentSetting;
 use App\Models\FlashBanner;
 use App\Models\Feedback;
 use App\Models\MetaTag;
+use App\Models\Page;
 use App\Models\Product;
 use App\Models\Store;
 use App\Models\StoreContactInfo;
 use App\Models\WhyUs;
 use App\Models\PaymentMethod;
 use App\Services\Banners\BannerMediaService;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
 
 final class SiteController extends ResponseController
 {
@@ -77,9 +82,86 @@ final class SiteController extends ResponseController
     /**
      * Get site terms and conditions and policies
      *
-     * @return \Illuminate\Http\JsonResponse
+     * @return JsonResponse
      */
-    public function getTermsAndConditions() {}
+    public function getTermsAndConditions(): JsonResponse
+    {
+        $policies = Page::query()
+            ->published()
+            ->where('type', Page::TYPE_POLICY)
+            ->orderBy('sort_order')
+            ->orderBy('title')
+            ->get()
+            ->map(fn (Page $page): array => $page->toSummaryArray())
+            ->values();
+
+        return $this->returnResponse($policies, 'Policies retrieved successfully');
+    }
+
+    /**
+     * List published CMS pages and policies (lightweight summaries).
+     */
+    public function getPages(Request $request): JsonResponse
+    {
+        $query = Page::query()
+            ->published()
+            ->orderBy('sort_order')
+            ->orderBy('title');
+
+        if ($request->filled('type')) {
+            $query->where('type', (string) $request->query('type'));
+        }
+
+        if ($request->filled('footer_group')) {
+            $query->where('footer_group', (string) $request->query('footer_group'));
+        }
+
+        if ($request->boolean('footer_only')) {
+            $query->where('show_in_footer', true);
+        }
+
+        $pages = $query
+            ->get()
+            ->map(fn (Page $page): array => $page->toSummaryArray())
+            ->values();
+
+        return $this->returnResponse($pages, 'Pages retrieved successfully');
+    }
+
+    /**
+     * Fetch a single published CMS page or policy by slug.
+     */
+    public function getPageBySlug(string $slug): JsonResponse
+    {
+        $normalized = ltrim(trim($slug), '/');
+
+        if ($normalized === '') {
+            return $this->sendError('Page not found', 404);
+        }
+
+        $page = Page::query()
+            ->with('meta')
+            ->published()
+            ->whereIn('slug', [$normalized, '/'.$normalized])
+            ->first();
+
+        if (! $page) {
+            return $this->sendError('Page not found', 404);
+        }
+
+        return $this->returnResponse($page->toDetailArray(), 'Page retrieved successfully');
+    }
+
+    /**
+     * Get active cookie consent banner configuration.
+     */
+    public function getCookieConsentConfig(): JsonResponse
+    {
+        return $this->returnResponse(
+            CookieConsentSetting::current()->toApiPayload(),
+            'Cookie consent configuration retrieved successfully'
+        );
+    }
 
     /**
      * Get site feedback
@@ -177,6 +259,32 @@ final class SiteController extends ResponseController
             $comboCategory->setAttribute('combos', $combos);
         }
 
+        $footerPagesCollection = Page::query()
+            ->forFooter()
+            ->get([
+                'id',
+                'title',
+                'slug',
+                'type',
+                'footer_group',
+                'sort_order',
+                'published_at',
+                'updated_at',
+            ]);
+
+        $footerPages = [
+            Page::FOOTER_GROUP_QUICK_LINKS => $footerPagesCollection
+                ->where('footer_group', Page::FOOTER_GROUP_QUICK_LINKS)
+                ->map(fn (Page $page): array => $page->toSummaryArray())
+                ->values()
+                ->all(),
+            Page::FOOTER_GROUP_SUPPORT_POLICY => $footerPagesCollection
+                ->where('footer_group', Page::FOOTER_GROUP_SUPPORT_POLICY)
+                ->map(fn (Page $page): array => $page->toSummaryArray())
+                ->values()
+                ->all(),
+        ];
+
         $data = [
             'banners' => $this->bannerMediaService->activeBanners(),
             'categories' => $categories,
@@ -188,6 +296,8 @@ final class SiteController extends ResponseController
             'store_contact_info' => StoreContactInfo::where('status', 1)
                 ->where('show_live', 1)
                 ->first(),
+            'footer_pages' => $footerPages,
+            'cookie_consent' => CookieConsentSetting::current()->toApiPayload(),
             'feedback' => Feedback::where('status', 1)
                 ->where('show_live', 1)
                 ->get(),

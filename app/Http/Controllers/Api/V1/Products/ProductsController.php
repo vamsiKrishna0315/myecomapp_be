@@ -15,6 +15,7 @@ final class ProductsController extends ResponseController
      */
     public function index(): JsonResponse
     {
+        Log::info('Fetching products for catalog');
         $products = Product::with(['category.meta', 'meta', 'activeProductCuts'])
             ->visibleForCatalog()
             ->get();

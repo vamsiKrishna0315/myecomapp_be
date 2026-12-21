@@ -2,7 +2,7 @@
 
 namespace App\Enums;
 
-enum RefundStatus
+enum RefundStatus: int
 {
     case NotApplicable = 0;
     case Pending = 1;

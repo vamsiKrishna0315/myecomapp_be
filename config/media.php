@@ -39,6 +39,11 @@ return [
         'service_role_key' => env('SUPABASE_SERVICE_ROLE_KEY', ''),
         'public_bucket' => env('SUPABASE_PUBLIC_BUCKET', env('SUPABASE_BUCKET', 'yumeat-assets')),
         'storage_path' => env('SUPABASE_STORAGE_PATH', 'storage/v1/object'),
+        'cache_dir' => env('SUPABASE_LOCAL_CACHE_DIR', 'storage/app/supabase_cache'),
+        'serve_from_cache' => (bool) env('SUPABASE_SERVE_FROM_CACHE', false),
+        'sync_schedule' => env('SUPABASE_SYNC_SCHEDULE', 'daily'),
+        'sync_timezone' => env('SUPABASE_SYNC_TIMEZONE', 'UTC'),
+        'sync_retry_attempts' => (int) env('SUPABASE_SYNC_RETRY_ATTEMPTS', 3),
     ],
 
     /*

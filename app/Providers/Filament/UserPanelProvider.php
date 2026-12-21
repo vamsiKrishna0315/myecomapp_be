@@ -17,6 +17,7 @@ use App\Filament\Widgets\TopSellingProductsWidget;
 use App\Filament\Widgets\TopStoreVendorsWidget;
 use App\Filament\Widgets\TotalOrdersWidget;
 use App\Http\Middleware\RedirectBasedOnUserRole;
+use App\Support\Filament\PanelBranding;
 use Filament\Http\Middleware\Authenticate;
 use Filament\Http\Middleware\AuthenticateSession;
 use Filament\Http\Middleware\DisableBladeIconComponents;
@@ -42,6 +43,10 @@ final class UserPanelProvider extends PanelProvider
             ->path('user')
             ->login()
             ->homeUrl('/user/dashboard')
+            ->brandName(fn (): string => PanelBranding::name())
+            ->brandLogo(fn () => PanelBranding::view())
+            ->brandLogoHeight('2.25rem')
+            ->favicon(fn (): ?string => PanelBranding::faviconUrl())
             ->colors([
                 'primary' => Color::Amber,
             ])

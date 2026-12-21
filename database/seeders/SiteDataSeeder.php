@@ -37,8 +37,8 @@ final class SiteDataSeeder extends Seeder
 
         foreach ($data['why_us'] ?? [] as $whyUsData) {
             WhyUs::updateOrCreate(
-                ['event_title' => $whyUsData['event_title']],
-                Arr::only($whyUsData, ['event_title', 'description', 'year', 'image', 'show_live', 'status'])
+                ['title' => $whyUsData['title']],
+                Arr::only($whyUsData, ['title', 'description', 'year', 'image', 'show_live', 'status'])
             );
         }
 

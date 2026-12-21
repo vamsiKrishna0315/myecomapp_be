@@ -49,7 +49,7 @@ return [
     ],
     'why_us' => [
         [
-            'event_title' => 'Farm Fresh Delivery',
+            'title' => 'Farm Fresh Delivery',
             'description' => 'Sourced daily and delivered cold-chain fresh.',
             'year' => 2025,
             'image' => 'images/why-us/farm-fresh.jpg',
@@ -57,7 +57,7 @@ return [
             'status' => 1,
         ],
         [
-            'event_title' => 'Hygienic Processing',
+            'title' => 'Hygienic Processing',
             'description' => 'Prepared and packed with strict quality checks.',
             'year' => 2025,
             'image' => 'images/why-us/hygienic-processing.jpg',
@@ -65,7 +65,7 @@ return [
             'status' => 1,
         ],
         [
-            'event_title' => 'Fast Doorstep Delivery',
+            'title' => 'Fast Doorstep Delivery',
             'description' => 'Same-day delivery across supported locations.',
             'year' => 2025,
             'image' => 'images/why-us/fast-delivery.jpg',

@@ -39,6 +39,12 @@ Route::prefix('v1/customer')->group(function () {
     Route::post('/category', [App\Http\Controllers\Api\V1\Category\CategoryController::class, 'index']);
     Route::get('/order-statuses', [App\Http\Controllers\Api\V1\Order\OrderStatusesController::class, 'index']);
     Route::get('/site/site-data', [App\Http\Controllers\Api\V1\Site\SiteController::class, 'getAllSiteData']);
+    Route::get('/site/pages', [App\Http\Controllers\Api\V1\Site\SiteController::class, 'getPages']);
+    Route::get('/site/pages/{slug}', [App\Http\Controllers\Api\V1\Site\SiteController::class, 'getPageBySlug'])
+        ->where('slug', '[A-Za-z0-9\-_]+');
+    Route::get('/site/cookie-consent', [App\Http\Controllers\Api\V1\Site\SiteController::class, 'getCookieConsentConfig']);
+    Route::post('/site/cookie-consent', [App\Http\Controllers\Api\V1\Site\CookieConsentController::class, 'store'])
+        ->middleware('throttle:30,1');
     Route::get('/site/store-contact', [App\Http\Controllers\Api\V1\Site\StoreContactController::class, 'getStoreContact']);
     Route::post('/site/contact-inquiry', [App\Http\Controllers\Api\V1\Site\ContactInquiryController::class, 'store']);
     Route::post('/nearby-vendors', NearbyVendorController::class);

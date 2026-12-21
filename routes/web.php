@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Http\Controllers\DriverController;
 use App\Http\Controllers\GooglePlacesController;
+use App\Http\Controllers\MediaController;
 use Illuminate\Contracts\View\View;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\File;
@@ -13,6 +14,11 @@ Route::get('/login', fn () => redirect('/admin/login'))->name('login');
 Route::get('/register', fn () => redirect('/admin/register'))->name('register');
 
 Route::get('/', fn (): View => view('welcome'));
+
+// Public media proxy backed by local supabase_cache with cache-miss fallback
+Route::get('/media/{path}', MediaController::class)
+    ->where('path', '.*')
+    ->name('media.show');
 
 // Google Places API routes
 Route::prefix('api/google-places')->group(function () {

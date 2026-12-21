@@ -59,6 +59,7 @@ final class MediaServiceTest extends TestCase
                 'insurance',
                 'registrations',
                 'user-documents',
+                'proof-of-delivery',
             ],
             $service->privateCategories()
         );
