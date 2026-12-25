@@ -147,6 +147,11 @@ final class Orders extends Model
         return $this->hasMany(DriverTripLocation::class, 'order_id');
     }
 
+    public function bloggerOrder()
+    {
+        return $this->hasOne(BloggerOrder::class, 'order_id');
+    }
+
     protected static function booted()
     {
         self::creating(function ($order) {

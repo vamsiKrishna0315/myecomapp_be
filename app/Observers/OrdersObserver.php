@@ -10,6 +10,7 @@ use App\Jobs\SendWhatsAppEtaJob;
 use App\Jobs\SendWhatsAppOrderCancelledJob;
 use App\Models\Orders;
 use App\Models\StoreVendorOrders;
+use App\Services\BloggerCommissionService;
 use Exception;
 use Illuminate\Support\Facades\Log;
 
@@ -70,10 +71,12 @@ final class OrdersObserver
 
                 case 'delivered':
                     SendWhatsAppDeliveredJob::dispatch($order->id);
+                    app(BloggerCommissionService::class)->markOrderDelivered($order);
                     break;
 
                 case 'cancelled':
                     SendWhatsAppOrderCancelledJob::dispatch($order->id);
+                    app(BloggerCommissionService::class)->markOrderCancelled($order);
                     break;
             }
         }

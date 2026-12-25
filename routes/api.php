@@ -54,6 +54,9 @@ Route::prefix('v1/customer')->group(function () {
     // Referral coupon eligibility check - public so guests opening a share link can be checked pre-login
     Route::get('/referral/check', [App\Http\Controllers\Api\V1\Coupon\ReferralController::class, 'check'])->middleware('throttle:20,1');
 
+    // Blogger affiliate code check - public
+    Route::get('/blogger/check', [App\Http\Controllers\Api\V1\Blogger\BloggerController::class, 'check'])->middleware('throttle:20,1');
+
     Route::middleware(['auth:customer-api', 'throttle:60,1'])->group(function () {
 
         // Authentication

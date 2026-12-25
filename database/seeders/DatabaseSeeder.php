@@ -20,6 +20,7 @@ final class DatabaseSeeder extends Seeder
             PolicyPagesSeeder::class,
             CookieConsentSettingSeeder::class,
             CmsPermissionsSeeder::class,
+            BloggerProgramSeeder::class,
         ]);
     }
 }
